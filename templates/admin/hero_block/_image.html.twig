@@ -1,0 +1,5 @@
+{% if data.image and data.image.path %}
+    <img src="{{ data.image.path|imagine_filter('sylius_admin_product_thumbnail') }}" alt="{{ data.title|default('') }}" style="max-width: 50px; max-height: 50px;" />
+{% else %}
+    <span class="ui red label">{{ 'sylius.ui.none'|trans }}</span>
+{% endif %}

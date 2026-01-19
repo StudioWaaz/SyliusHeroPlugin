@@ -1,0 +1,5 @@
+{% if data.hero %}
+    {{ data.hero.name|default(data.hero.code) }}
+{% else %}
+    <span class="ui red label">{{ 'sylius.ui.none'|trans }}</span>
+{% endif %}

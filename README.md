@@ -14,6 +14,22 @@ Après l'installation, exécutez les migrations :
 bin/console doctrine:migrations:migrate
 ```
 
+### Configuration des routes
+
+Pour activer les routes du plugin, ajoutez-les dans votre fichier `config/routes.yaml` :
+
+```yaml
+waaz_sylius_hero_shop:
+    resource: "@WaazSyliusHeroPlugin/config/shop_routing.yml"
+    prefix: /{_locale}
+    requirements:
+        _locale: ^[a-z]{2}(?:_[A-Z]{2})?$
+
+waaz_sylius_hero_admin:
+    resource: "@WaazSyliusHeroPlugin/config/admin_routing.yml"
+    prefix: /admin
+```
+
 ## Utilisation
 
 ### Administration
