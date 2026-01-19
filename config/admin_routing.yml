@@ -1,0 +1,29 @@
+waaz_sylius_hero_admin_hero:
+    resource: |
+        alias: waaz_sylius_hero.hero
+        section: admin
+        templates: "@SyliusAdmin/Crud"
+        redirect: update
+        grid: waaz_sylius_hero_admin_hero
+        form: Waaz\SyliusHeroPlugin\Form\Type\HeroType
+        vars:
+            all:
+                subheader: waaz_sylius_hero.admin.hero.breadcrumb
+            index:
+                icon: images
+    type: sylius.resource
+
+waaz_sylius_hero_admin_hero_block:
+    resource: |
+        alias: waaz_sylius_hero.hero_block
+        section: admin
+        templates: "@SyliusAdmin/Crud"
+        redirect: update
+        grid: waaz_sylius_hero_admin_hero_block
+        form: Waaz\SyliusHeroPlugin\Form\Type\HeroBlockType
+        vars:
+            all:
+                subheader: waaz_sylius_hero.admin.hero_block.breadcrumb
+            index:
+                icon: images
+    type: sylius.resource

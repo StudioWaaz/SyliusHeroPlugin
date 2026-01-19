@@ -1,0 +1,53 @@
+sylius_grid:
+    grids:
+        waaz_sylius_hero_admin_hero_block:
+            driver:
+                name: doctrine/orm
+                options:
+                    class: Waaz\SyliusHeroPlugin\Entity\HeroBlock
+            sorting:
+                position: asc
+            fields:
+                hero:
+                    type: twig
+                    label: waaz_sylius_hero.admin.hero_block.hero
+                    options:
+                        template: "@WaazSyliusHeroPlugin/admin/hero_block/_hero.html.twig"
+                image:
+                    type: twig
+                    label: waaz_sylius_hero.admin.hero_block.image
+                    options:
+                        template: "@WaazSyliusHeroPlugin/admin/hero_block/_image.html.twig"
+                title:
+                    type: string
+                    label: waaz_sylius_hero.admin.hero_block.title
+                    sortable: ~
+                position:
+                    type: integer
+                    label: waaz_sylius_hero.admin.hero_block.position
+                    sortable: ~
+                enabled:
+                    type: twig
+                    options:
+                        template: "@SyliusUi/Grid/Field/enabled.html.twig"
+                    label: sylius.ui.enabled
+                    sortable: ~
+            filters:
+                hero:
+                    type: entity
+                    form_options:
+                        class: Waaz\SyliusHeroPlugin\Entity\Hero
+                        choice_label: name
+                    label: waaz_sylius_hero.admin.hero_block.hero
+                enabled:
+                    type: boolean
+                    label: waaz_sylius_hero.admin.hero_block.enabled
+            actions:
+                main:
+                    create:
+                        type: create
+                item:
+                    update:
+                        type: update
+                    delete:
+                        type: delete

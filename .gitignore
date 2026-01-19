@@ -1,0 +1,16 @@
+vendor/
+composer.lock
+
+tests/Application/node_modules/
+tests/Application/var/
+tests/Application/public/assets/
+tests/Application/public/build/
+tests/Application/public/bundles/
+tests/Application/public/media/
+
+.DS_Store
+*/**/.DS_Store
+
+
+.env.*.local
+.php-version

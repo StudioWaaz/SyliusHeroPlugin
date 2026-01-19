@@ -1,0 +1,3 @@
+imports:
+    - { resource: "@WaazSyliusHeroPlugin/config/grids/admin_hero.yml" }
+    - { resource: "@WaazSyliusHeroPlugin/config/grids/admin_hero_block.yml" }

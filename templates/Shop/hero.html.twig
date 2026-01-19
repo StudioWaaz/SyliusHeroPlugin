@@ -1,0 +1,28 @@
+
+{% if hero and hero.blocks|length > 0 %}
+    <div class="waaz-hero" data-hero-code="{{ hero.code }}">
+        {% for block in hero.blocks %}
+            <div class="homepage-banner">
+                <div class="homepage-banner__image">
+                    {% if block.image %}
+                        <img src="{{ block.image.path|imagine_filter('waaz_sylius_hero_shop_hero_image') }}" alt="{{ block.title|default('') }}" class="waaz-hero-image" />
+                    {% endif %}
+                </div>
+                <div class="homepage-banner__content">
+                    {% if block.title %}
+                        <div class="waaz-hero-content">
+                            <h2 class="waaz-hero-title">{{ block.title }}</h2>
+                            {% if block.buttonText and block.buttonUrl %}
+                                <a href="{{ block.buttonUrl }}" 
+                                class="ui huge primary button"
+                                {% if block.buttonTargetBlank %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                                    {{ block.buttonText }}
+                                </a>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}

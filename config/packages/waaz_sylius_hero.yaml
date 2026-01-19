@@ -1,0 +1,19 @@
+waaz_sylius_hero:
+    driver: doctrine/orm
+    resources:
+        hero:
+            classes:
+                model: Waaz\SyliusHeroPlugin\Entity\Hero
+                interface: Waaz\SyliusHeroPlugin\Entity\HeroInterface
+                controller: Sylius\Bundle\ResourceBundle\Controller\ResourceController
+                repository: Waaz\SyliusHeroPlugin\Repository\HeroRepository
+                factory: Sylius\Component\Resource\Factory\Factory
+                form: Waaz\SyliusHeroPlugin\Form\Type\HeroType
+        hero_block:
+            classes:
+                model: Waaz\SyliusHeroPlugin\Entity\HeroBlock
+                interface: Waaz\SyliusHeroPlugin\Entity\HeroBlockInterface
+                controller: Sylius\Bundle\ResourceBundle\Controller\ResourceController
+                repository: Waaz\SyliusHeroPlugin\Repository\HeroBlockRepository
+                factory: Sylius\Component\Resource\Factory\Factory
+                form: Waaz\SyliusHeroPlugin\Form\Type\HeroBlockType

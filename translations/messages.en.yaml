@@ -1,0 +1,56 @@
+waaz_sylius_hero:
+    ui:
+        edit_hero: Edit hero
+        edit_hero_block: Edit hero block
+        create_hero: Create hero
+        create_hero_block: Create hero block
+        delete_hero: Delete hero
+        delete_hero_block: Delete hero block
+        hero: Hero
+        hero_block: Hero block
+        hero_blocks: Hero blocks
+    admin:
+        menu:
+            cms: CMS
+            hero: Heroes
+        hero:
+            index: Heroes
+            create: Create a hero
+            update: Edit a hero
+            delete: Delete a hero
+            single: Hero
+            breadcrumb: Heroes management
+            code: Code
+            name: Name
+        hero_block:
+            index: Hero blocks
+            create: Create a block
+            update: Edit a block
+            delete: Delete a block
+            single: Hero block
+            breadcrumb: Hero blocks management
+            hero: Hero
+            image: Image
+            title: Title
+            button_text: Button text
+            button_url: Button URL
+            button_target_blank: Open in new tab
+            position: Position
+            enabled: Enabled
+            channel: Channel
+            channel_placeholder: All channels
+    form:
+        hero:
+            code: Code
+            name: Name
+            blocks: Blocks
+        hero_block:
+            image: Image
+            title: Title
+            button_text: Button text
+            button_url: Button URL
+            button_target_blank: Open in new tab
+            position: Position
+            enabled: Enabled
+            channel: Channel
+            channel_placeholder: All channels

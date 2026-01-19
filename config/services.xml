@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<container xmlns="http://symfony.com/schema/dic/services" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+    <services>
+        <defaults autowire="true" autoconfigure="true" public="false" />
+
+        <prototype namespace="Waaz\SyliusHeroPlugin\Controller\" resource="../src/Controller/" />
+
+
+        <service id="Waaz\SyliusHeroPlugin\Form\Type\HeroBlockCollectionType">
+            <argument type="service" id="sylius.repository.channel" />
+            <argument>%waaz_sylius_hero.model.hero_block.class%</argument>
+            <argument type="collection">
+                <argument>waaz_sylius_hero</argument>
+            </argument>
+        </service>
+
+        <service id="Waaz\SyliusHeroPlugin\Form\Type\HeroType">
+            <argument>%waaz_sylius_hero.model.hero.class%</argument>
+            <argument type="collection">
+                <argument>waaz_sylius_hero</argument>
+            </argument>
+            <argument>Waaz\SyliusHeroPlugin\Form\Type\HeroBlockCollectionType</argument>
+            <argument type="service" id="sylius.uploader.image" />
+        </service>
+
+        <service id="Waaz\SyliusHeroPlugin\Form\Type\HeroBlockType">
+            <argument type="service" id="sylius.repository.channel" />
+            <argument>%waaz_sylius_hero.model.hero_block.class%</argument>
+            <argument type="collection">
+                <argument>waaz_sylius_hero</argument>
+            </argument>
+        </service>
+
+        <service id="Waaz\SyliusHeroPlugin\Form\Type\HeroBlockImageType">
+            <argument>Waaz\SyliusHeroPlugin\Entity\HeroBlockImage</argument>
+            <argument type="collection">
+                <argument>waaz_sylius_hero</argument>
+            </argument>
+        </service>
+
+
+        <service id="Waaz\SyliusHeroPlugin\Repository\HeroRepository" alias="waaz_sylius_hero.repository.hero" public="true" />
+        <service id="Waaz\SyliusHeroPlugin\Repository\HeroBlockRepository" alias="waaz_sylius_hero.repository.hero_block" public="true" />
+
+        <service id="Waaz\SyliusHeroPlugin\Menu\AdminMenuBuilder">
+            <tag name="kernel.event_listener" event="sylius.menu.admin.main" method="buildMenu" />
+        </service>
+
+        <service id="waaz_sylius_hero.listener.hero_block_image_upload" class="Waaz\SyliusHeroPlugin\EventListener\HeroBlockImageUploadListener">
+            <argument type="service" id="sylius.uploader.image" />
+            <tag name="doctrine.event_listener" event="prePersist" />
+            <tag name="doctrine.event_listener" event="preUpdate" />
+        </service>
+    </services>
+</container>
